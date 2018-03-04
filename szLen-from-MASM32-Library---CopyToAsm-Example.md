@@ -1,10 +1,10 @@
 
-Taking the following as an example, if we compile this simple program that makes use of the szLen function of the MASM32 library:
+Taking the following as an example, if we compile this simple program that makes use of the `szLen` function of the `MASM32` library:
 
-```
+```assembly
 ; Compile and link settings:
-; \masm32\bin\ml /c /coff szlenctacode.asm
-; \masm32\bin\link /SUBSYSTEM:CONSOLE szlenctacode.obj
+; \masm32\bin\ml /c /coff szlen.asm
+; \masm32\bin\link /SUBSYSTEM:CONSOLE szlen.obj
 
 include     \masm32\include\masm32rt.inc
 
@@ -35,7 +35,7 @@ You will notice that the jump instructions have been adjusted for us, and labels
 
 With this code that has been converted for us by the CopyToAsm plugin we can now use this directly in our assembly source if we so desire, for example something like this:
 
-```
+```assembly
 ; Compile and link settings:
 ; \masm32\bin\ml /c /coff szlenctacode.asm
 ; \masm32\bin\link /SUBSYSTEM:CONSOLE szlenctacode.obj
@@ -90,6 +90,6 @@ szLengthOfString:
 
 END start
 ```
-In the above code listing we have added our own label 'szLengthOfString'. We then push the offset (address) of the string 'str1' and then call our version of the szLen function that has been compiled into our program.
+In the above code listing we have added our own label `szLengthOfString`. We then push the offset (address) of the string `str1` and then call our version of the `szLen` function that has been compiled into our program.
 
 Of course there are many other uses for the CopyToAsm plugin, but hopefully it will make it a bit easier to extract any required disassembly to usable masm (or inline asm) code.
