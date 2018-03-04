@@ -25,7 +25,11 @@ END start
 
 Debug this with x64dbg and follow the call to szLen:
 
+[[images/szlenraw.png]]
+
 Using the CopyToAsm plugin we can copy the selected disassembly to the clipboard and paste the contents into a text file, which will give us this result:
+
+[[images/szlenctacliptext.png]]
 
 You will notice that the jump instructions have been adjusted for us, and labels inserted at the correct placement for these jumps. Additionally the hex values have been modified to masm compatible (with an 'h' appended and a 0 prefixing any hex values that begin with A-F)
 
